@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vijaya Bhargav — AI Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0b1829;
+    --navy2: #112240;
+    --navy3: #1d3461;
+    --blue: #2176ff;
+    --blue-soft: #5b9cf6;
+    --gold: #c9a84c;
+    --white: #f0f4ff;
+    --muted: #8892a4;
+    --card: #131f35;
+    --border: rgba(33,118,255,0.18);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 6%;
+    background: rgba(11,24,41,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); font-size: .88rem; font-weight: 500;
+    text-decoration: none; letter-spacing: .06em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 6%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 40%, rgba(33,118,255,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: .04;
+    background-image: linear-gradient(var(--blue) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 760px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(33,118,255,0.12); border: 1px solid var(--border);
+    color: var(--blue-soft); font-size: .8rem; font-weight: 500;
+    padding: .35rem .9rem; border-radius: 2rem; letter-spacing: .08em;
+    text-transform: uppercase; margin-bottom: 1.6rem;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-tag::before {
+    content:''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue); animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: .6rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-name em { color: var(--blue); font-style: italic; }
+  .hero-role {
+    font-size: 1.1rem; color: var(--muted); font-weight: 300;
+    margin-bottom: 1.8rem; letter-spacing: .02em;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-desc {
+    font-size: .98rem; color: #a8b8cc; line-height: 1.8; max-width: 560px;
+    margin-bottom: 2.4rem;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .btn-primary {
+    padding: .8rem 2rem; background: var(--blue); color: #fff;
+    border: none; border-radius: .4rem; font-family: var(--font-body);
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(33,118,255,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(33,118,255,0.5); }
+  .btn-outline {
+    padding: .8rem 2rem; background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2); border-radius: .4rem;
+    font-family: var(--font-body); font-size: .9rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6%; }
+  .section-label {
+    font-size: .75rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: .6rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--white); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-line {
+    width: 48px; height: 3px; background: var(--blue);
+    border-radius: 2px; margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy2); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p { color: #a8b8cc; font-size: .97rem; margin-bottom: 1rem; }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem;
+  }
+  .stat-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1.2rem 1.4rem;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; color: var(--blue); line-height: 1;
+  }
+  .stat-label { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+  .about-right { }
+  .edu-item {
+    display: flex; gap: 1rem; margin-bottom: 1.8rem; align-items: flex-start;
+  }
+  .edu-dot {
+    flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); margin-top: .45rem;
+    box-shadow: 0 0 0 4px rgba(33,118,255,0.2);
+  }
+  .edu-degree { font-weight: 600; font-size: .95rem; color: var(--white); }
+  .edu-school { font-size: .85rem; color: var(--muted); }
+  .edu-date { font-size: .8rem; color: var(--blue-soft); margin-top: .2rem; }
+
+  /* ── SKILLS ── */
+  #skills { }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem;
+  }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .8rem; padding: 1.6rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .skill-card-icon {
+    font-size: 1.5rem; margin-bottom: .8rem;
+  }
+  .skill-card-title { font-weight: 600; font-size: .95rem; color: var(--white); margin-bottom: .6rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag {
+    background: rgba(33,118,255,0.1); border: 1px solid rgba(33,118,255,0.2);
+    color: var(--blue-soft); font-size: .75rem; font-weight: 500;
+    padding: .2rem .65rem; border-radius: 2rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--navy2); }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .8rem; padding: 2rem;
+    transition: border-color .25s, transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover {
+    border-color: var(--blue); transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(33,118,255,0.15);
+  }
+  .project-badge {
+    display: inline-block; background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25); color: var(--gold);
+    font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; padding: .22rem .7rem; border-radius: 2rem;
+    margin-bottom: 1rem; width: fit-content;
+  }
+  .project-badge.blue {
+    background: rgba(33,118,255,0.1); border-color: rgba(33,118,255,0.25);
+    color: var(--blue-soft);
+  }
+  .project-title {
+    font-family: var(--font-display); font-size: 1.2rem;
+    color: var(--white); margin-bottom: .5rem; line-height: 1.3;
+  }
+  .project-sub { font-size: .8rem; color: var(--muted); margin-bottom: 1rem; }
+  .project-desc { font-size: .88rem; color: #a0b0c4; line-height: 1.75; flex: 1; }
+  .project-footer {
+    margin-top: 1.4rem; padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: .4rem;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { }
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .8rem; padding: 1.6rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: border-color .2s;
+  }
+  .cert-card:hover { border-color: var(--gold); }
+  .cert-icon {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: .5rem;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .cert-title { font-weight: 600; font-size: .92rem; color: var(--white); }
+  .cert-org { font-size: .82rem; color: var(--muted); margin-top: .2rem; }
+  .cert-desc { font-size: .82rem; color: #8892a4; margin-top: .5rem; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy2); text-align: center; }
+  .contact-wrap { max-width: 600px; margin: 0 auto; }
+  .contact-desc { color: #a8b8cc; margin-bottom: 2.5rem; font-size: .98rem; }
+  .contact-cards {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .contact-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: .9rem 1.4rem;
+    font-size: .88rem; color: var(--muted); text-decoration: none;
+    transition: border-color .2s, color .2s;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .contact-item:hover { border-color: var(--blue); color: var(--blue-soft); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2rem 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: .8rem;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .65s ease, transform .65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    section { padding: 4rem 5%; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-name { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">VB<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:vijayabhargavbeesabathini@gmail.com" class="btn-primary" style="padding:.6rem 1.4rem;font-size:.85rem;">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Internships & Full-Time</div>
+    <h1 class="hero-name">Vijaya Bhargav<br/><em>Beesabathini</em></h1>
+    <p class="hero-role">AI Product Manager &nbsp;·&nbsp; MBA Candidate — AI & Data Science &nbsp;·&nbsp; SRMIST</p>
+    <p class="hero-desc">
+      I build AI-powered product concepts that solve real business problems — from intelligent refund automation
+      for D2C brands to fitness apps with CV-based health tracking. Passionate about the intersection of
+      AI strategy and human-centred product thinking.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="mailto:vijayabhargavbeesabathini@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Who I Am</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm an MBA candidate at SRMIST Chennai, specializing in Artificial Intelligence & Data Science.
+        With a background in Electronics & Communication Engineering, I bridge the gap between
+        technical capability and product strategy.
+      </p>
+      <p>
+        My work spans AI product management, D2C growth strategy, and startup ideation — always
+        grounded in frameworks like AARRR, RICE, and North Star Metrics. I've completed the
+        Airtribe AI PM cohort and applied that learning across multiple real-world product case studies.
+      </p>
+      <p>
+        I'm based in Vijayawada, Andhra Pradesh, and actively looking for product management,
+        business analyst, or AI automation roles where I can drive impact from day one.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Products & Case Studies</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Degrees (BTech + MBA)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">AI</div>
+          <div class="stat-label">First PM Mindset</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right reveal">
+      <p class="section-label" style="margin-bottom:1.2rem;">Education</p>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">MBA — Artificial Intelligence & Data Science</div>
+          <div class="edu-school">SRMIST, Chennai, Tamil Nadu</div>
+          <div class="edu-date">2024 – 2026</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">B.Tech — Electronics & Communication Engineering</div>
+          <div class="edu-school">Chalapathi Institute of Engineering & Technology, Guntur</div>
+          <div class="edu-date">2018 – 2022</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div>
+          <div class="edu-degree">Intermediate — MPC</div>
+          <div class="edu-school">Sri Gayatri Junior College, Guntur</div>
+          <div class="edu-date">2016 – 2018</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-icon">📋</div>
+      <div class="skill-card-title">Product Management</div>
+      <div class="skill-tags">
+        <span class="tag">AARRR</span><span class="tag">RICE</span><span class="tag">PRD Writing</span>
+        <span class="tag">OKRs</span><span class="tag">North Star Metric</span>
+        <span class="tag">GTM Strategy</span><span class="tag">User Story Mapping</span>
+        <span class="tag">Customer Journey</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">AI & Data Science</div>
+      <div class="skill-tags">
+        <span class="tag">LLM Fundamentals</span><span class="tag">RAG</span>
+        <span class="tag">IBM Watson</span><span class="tag">NLP</span>
+        <span class="tag">Predictive Analytics</span><span class="tag">AI Strategy</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <div class="skill-card-title">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Figma AI</span><span class="tag">Lovable AI</span>
+        <span class="tag">Emergent AI</span><span class="tag">SQL</span>
+        <span class="tag">Linux</span><span class="tag">MCSE</span><span class="tag">Git</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">💡</div>
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="tag">Strategic Thinking</span><span class="tag">Problem Solving</span>
+        <span class="tag">Stakeholder Communication</span>
+        <span class="tag">Data-Driven Decisions</span><span class="tag">Cross-functional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <p class="section-label">My Work</p>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="project-badge">⭐ MBA Project · 2025–Present</span>
+      <h3 class="project-title">TrustFlow AI — Refund Intelligence Platform</h3>
+      <p class="project-sub">MBA Final Year Project | SRMIST</p>
+      <p class="project-desc">
+        An AI-driven middleware solving the Reverse Logistics Information Gap in India's D2C ecosystem.
+        Integrates LMS (Delhivery, Xpressbees) with Payment Gateways (Razorpay, Stripe) to automate
+        refund workflows with 4-stage financial tracking, ML-driven timeline prediction, and a dynamic
+        Customer Trust Score — targeting 30–40% reduction in WISMR support tickets.
+      </p>
+      <div class="project-footer">
+        <span class="tag">AI Automation</span><span class="tag">D2C</span>
+        <span class="tag">ML</span><span class="tag">API Integration</span><span class="tag">Product Design</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge blue">PM Case Study · 2024–2025</span>
+      <h3 class="project-title">BetaFit — AI-Powered Fitness App</h3>
+      <p class="project-sub">PM Case Study | Airtribe AI PM Cohort / SRMIST</p>
+      <p class="project-desc">
+        Authored a full PRD and GTM strategy for a yoga & zumba fitness app targeting urban India.
+        Designed a gamification engine using wearable + CV-based health tracking, and a Community
+        Challenge Hub with a V-Coin economy — using AARRR metrics and RICE prioritization throughout
+        the planning process to improve 30-day retention.
+      </p>
+      <div class="project-footer">
+        <span class="tag">PRD</span><span class="tag">AARRR</span>
+        <span class="tag">Gamification</span><span class="tag">Computer Vision</span><span class="tag">GTM</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge blue">PM Portfolio · 2025</span>
+      <h3 class="project-title">Zomato CY2026 — Growth Strategy</h3>
+      <p class="project-sub">Product Strategy Document | Independent</p>
+      <p class="project-desc">
+        Analyzed three Zomato growth initiatives: Home Tastemakers, Blinkit Instant Checkout Integration,
+        and an eco-delivery program. Applied AARRR funnel analysis with metric-backed recommendations
+        across DAU/MAU, CAC, LTV, MRR, and NPS — structured as a formal PM deliverable demonstrating
+        strategic prioritization at scale.
+      </p>
+      <div class="project-footer">
+        <span class="tag">Growth Strategy</span><span class="tag">AARRR</span>
+        <span class="tag">Metrics</span><span class="tag">D2C</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge blue">Startup · 2024</span>
+      <h3 class="project-title">MotoFix — EV Mechanic Finder</h3>
+      <p class="project-sub">Startup Concept | Full-Stack Web App</p>
+      <p class="project-desc">
+        Built a full-stack web app connecting EV owners with certified mechanics across Andhra Pradesh,
+        tackling the service infrastructure gap in Tier 2 Indian cities. Designed location-based discovery,
+        real-time service booking UX, and mechanic onboarding — validated through user research across
+        the Vijayawada–Guntur corridor.
+      </p>
+      <div class="project-footer">
+        <span class="tag">Full-Stack</span><span class="tag">EV</span>
+        <span class="tag">User Research</span><span class="tag">Startup</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="project-badge">B.Tech Capstone · 2022</span>
+      <h3 class="project-title">Women Safety Device — GPS & Alerts</h3>
+      <p class="project-sub">Final Year Capstone | Chalapathi Institute</p>
+      <p class="project-desc">
+        Developed an IoT safety device that detects emotional distress (anger, fear, anxiety) via
+        behavioral sensors and auto-triggers real-time GPS alerts to contacts and emergency services —
+        requiring no manual activation. Built and tested the hardware prototype in a four-member team,
+        handling sensor integration, alert logic, and GPS programming.
+      </p>
+      <div class="project-footer">
+        <span class="tag">IoT</span><span class="tag">GPS</span>
+        <span class="tag">Hardware</span><span class="tag">Sensors</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="reveal">
+    <p class="section-label">Learning & Growth</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon">🎯</div>
+      <div>
+        <div class="cert-title">AI Product Management</div>
+        <div class="cert-org">Airtribe Cohort</div>
+        <div class="cert-desc">PM fundamentals, RICE/ICE prioritization, AARRR framework, metrics analytics (DAU/MAU, CAC, LTV, NPS), and PRD writing for AI-driven products.</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <div class="cert-title">IBM Hackathon — Chatbot Dev</div>
+        <div class="cert-org">IBM Watson Platform</div>
+        <div class="cert-desc">Designed and deployed 'PROTRONICS', a conversational AI chatbot on IBM Watson servers handling NLP queries for electronics domain users.</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">⚡</div>
+      <div>
+        <div class="cert-title">PCB Design</div>
+        <div class="cert-org">APSDC Workshop</div>
+        <div class="cert-desc">Designed a functional PCB layout for a 555 Timer IC in a workshop conducted by the Andhra Pradesh State Development Corporation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="reveal">
+      <p class="section-label">Let's Connect</p>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line" style="margin: 0 auto 2rem;"></div>
+    </div>
+    <p class="contact-desc reveal">
+      I'm actively looking for internship and full-time opportunities in AI Product Management,
+      Business Analysis, and AI Automation. If you think I'd be a good fit — let's talk.
+    </p>
+    <div class="contact-cards reveal">
+      <a href="mailto:vijayabhargavbeesabathini@gmail.com" class="contact-item">
+        ✉️ vijayabhargavbeesabathini@gmail.com
+      </a>
+      <a href="mailto:bb4178@srmist.edu.in" class="contact-item">
+        🎓 bb4178@srmist.edu.in
+      </a>
+      <a href="tel:+919346090326" class="contact-item">
+        📞 +91 9346090326
+      </a>
+      <span class="contact-item">
+        📍 Vijayawada, Andhra Pradesh
+      </span>
+    </div>
+    <a href="mailto:vijayabhargavbeesabathini@gmail.com" class="btn-primary reveal">
+      Send Me a Message →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & built for <strong>Vijaya Bhargav Beesabathini</strong> · MBA Candidate, SRMIST · 2025</p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 60 ? 'rgba(11,24,41,0.97)' : 'rgba(11,24,41,0.85)';
+  });
+</script>
+</body>
+</html>
